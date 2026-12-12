@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SarkariUpdate — Government Job, Result &amp; Exam Portal</title>
+    <meta
+      name="description"
+      content="All Indian government job updates, exam results, admit cards, answer keys, and official syllabus notices in a fast W3Schools-style dark portal."
+    />
+    <meta property="og:title" content="SarkariUpdate — Government Job, Result &amp; Exam Portal" />
+    <meta
+      property="og:description"
+      content="All Indian government job updates, exam results, admit cards, answer keys, and official syllabus notices in a fast W3Schools-style dark portal."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content-body">Skip to main content</a>
+
+    <!-- 1. Sticky Header (position: sticky; top: 0; z-index: 100; height: 60px; background: #282a35) -->
+    <header class="site-header">
+      <div class="header-left">
+        <button
+          type="button"
+          id="menu-toggle"
+          class="menu-toggle"
+          aria-label="Toggle category sidebar"
+          aria-controls="sidebar"
+          aria-expanded="false"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <button type="button" id="brand-home-btn" class="brand-wordmark" aria-label="Go to SarkariUpdate Homepage">
+          Sarkari<span>Update</span>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <a class="header-link" href="about.html">About</a>
+        <a class="header-link" href="contact.html">Contact</a>
+        <a class="btn btn-primary btn-sm" href="admin.html">Admin Dashboard</a>
+      </div>
+    </header>
+
+    <!-- 2. Sticky Horizontal Navbar (position: sticky; top: 60px; z-index: 99; background: #1e2029) -->
+    <nav id="category-navbar" class="category-navbar" aria-label="Exam categories">
+      <a class="nav-cat-link" href="jobs.html">Jobs</a>
+      <a class="nav-cat-link" href="results.html">Results</a>
+      <a class="nav-cat-link" href="admit-card.html">Admit Card</a>
+      <a class="nav-cat-link" href="answer-keys.html">Answer Key</a>
+      <a class="nav-cat-link" href="syllabus.html">Syllabus</a>
+    </nav>
+
+    <!-- Mobile Overlay Backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- 3. Fixed Left Sidebar (position: fixed; top: 100px; bottom: 0; left: 0; width: 260px; overflow-y: auto) -->
+    <aside id="sidebar" class="sidebar" aria-label="Category post titles">
+      <div class="sidebar-header">
+        <h2 class="sidebar-title">Recent Updates</h2>
+        <span class="sidebar-badge">Index</span>
+      </div>
+      <ul class="sidebar-list">
+        <li>
+          <a class="sidebar-nav-link" href="?category=Jobs&amp;slug=ssc-cgl-2026-tier-1-recruitment">
+            SSC Combined Graduate Level (CGL) Examination 2026
+            <span class="sidebar-item-meta">SSC &middot; 01 Dec 2026</span>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-nav-link" href="?category=Jobs&amp;slug=rrb-ntpc-graduate-level-2026-recruitment">
+            RRB NTPC Graduate &amp; Undergraduate Recruitment 2026
+            <span class="sidebar-item-meta">RRB &middot; 30 Nov 2026</span>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-nav-link" href="?category=Results&amp;slug=upsc-cse-2026-final-result-merit-list">
+            UPSC Civil Services (IAS / IPS / IFS) Final Result 2026
+            <span class="sidebar-item-meta">UPSC &middot; 30 Nov 2026</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- 4. Main Content Area (margin-left: 260px; padding: 24px; min-height: calc(100vh - 100px); background: #282a35) -->
+    <main class="main-content">
+      <div class="content-container">
+        <div id="main-content-body">
+          <!-- Progressive enhancement fallback: 2-column Sarkari Grid -->
+          <section class="hero-banner" aria-labelledby="hero-title">
+            <p class="hero-kicker">SarkariUpdate Reference Portal</p>
+            <h1 id="hero-title">All government job updates in one place</h1>
+            <p style="margin-bottom: 0;">
+              Select any category in the top navbar to populate the left sidebar, or choose a recent update from the grid below.
+            </p>
+          </section>
+
+          <section aria-labelledby="latest-updates-heading">
+            <div class="section-heading-row">
+              <h2 id="latest-updates-heading">Latest Updates</h2>
+            </div>
+
+            <div class="sarkari-grid-2">
+              <div class="sarkari-box">
+                <div class="sarkari-box-header">
+                  <h3>Latest Jobs</h3>
+                  <a class="sarkari-box-more" href="jobs.html">View All &rarr;</a>
+                </div>
+                <ul class="sarkari-link-list">
+                  <li>
+                    <a class="sarkari-post-link" href="?category=Jobs&amp;slug=ssc-cgl-2026-tier-1-recruitment">
+                      <span class="sarkari-post-title">SSC Combined Graduate Level (CGL) Examination 2026</span>
+                      <span class="sarkari-post-meta">SSC &middot; Last Date: 28 Dec 2026</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="sarkari-post-link" href="?category=Jobs&amp;slug=rrb-ntpc-graduate-level-2026-recruitment">
+                      <span class="sarkari-post-title">RRB NTPC Graduate &amp; Undergraduate Recruitment 2026</span>
+                      <span class="sarkari-post-meta">RRB &middot; Last Date: 26 Dec 2026</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="sarkari-box">
+                <div class="sarkari-box-header">
+                  <h3>Latest Results</h3>
+                  <a class="sarkari-box-more" href="results.html">View All &rarr;</a>
+                </div>
+                <ul class="sarkari-link-list">
+                  <li>
+                    <a class="sarkari-post-link" href="?category=Results&amp;slug=upsc-cse-2026-final-result-merit-list">
+                      <span class="sarkari-post-title">UPSC Civil Services (IAS / IPS / IFS) Final Result 2026</span>
+                      <span class="sarkari-post-meta">UPSC &middot; Result Date: 30 Nov 2026</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="sarkari-post-link" href="?category=Results&amp;slug=ssc-gd-constable-2026-result-cutoff">
+                      <span class="sarkari-post-title">SSC Constable (GD) CAPF &amp; Assam Rifles Result 2026</span>
+                      <span class="sarkari-post-meta">SSC &middot; Result Date: 23 Nov 2026</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="site-footer">
+          <span>&copy; 2026 SarkariUpdate. Informational directory only; demo links use <code>example.gov.in</code>.</span>
+          <nav class="footer-links" aria-label="Footer links">
+            <a href="admin.html">Admin Dashboard</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="disclaimer.html">Disclaimer</a>
+          </nav>
+        </footer>
+      </div>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

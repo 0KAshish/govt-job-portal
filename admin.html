@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Post Generator — SarkariUpdate</title>
+    <meta
+      name="description"
+      content="Dynamic Admin Dashboard for generating category-specific JSON posts for js/data.js with localStorage draft support."
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#admin-main">Skip to main content</a>
+
+    <!-- Sticky Header (top: 0, height: 60px, z-index: 100) -->
+    <header class="site-header">
+      <div class="header-left">
+        <a class="brand-wordmark" href="index.html">Sarkari<span>Update</span></a>
+      </div>
+      <div class="header-actions">
+        <a class="header-link" href="index.html">Portal Home</a>
+        <a class="header-link is-active" href="admin.html" aria-current="page">Admin Dashboard</a>
+      </div>
+    </header>
+
+    <!-- Sticky Horizontal Navbar (top: 60px, height: 40px, z-index: 99) -->
+    <nav class="category-navbar" aria-label="Portal categories">
+      <a class="nav-cat-link" href="index.html?category=Jobs">Jobs</a>
+      <a class="nav-cat-link" href="index.html?category=Results">Results</a>
+      <a class="nav-cat-link" href="index.html?category=Admit+Card">Admit Card</a>
+      <a class="nav-cat-link" href="index.html?category=Answer+Key">Answer Key</a>
+      <a class="nav-cat-link" href="index.html?category=Syllabus">Syllabus</a>
+      <a class="nav-cat-link is-active" href="admin.html" aria-current="page">Admin Generator</a>
+    </nav>
+
+    <main id="admin-main" class="admin-main-content">
+      <div class="content-container">
+        <div class="hero-banner">
+          <p class="hero-kicker">Editorial Tool</p>
+          <h1>Admin Post Generator</h1>
+          <p style="margin-bottom: 0;">
+            Select a category to reveal its exact form fields, save drafts locally in <code>localStorage</code>, and generate ready-to-paste JSON for <code>js/data.js</code>.
+          </p>
+        </div>
+
+        <div class="admin-grid">
+          <!-- Left Column: Step 1 & Step 2 Dynamic Form -->
+          <section class="card" aria-labelledby="form-heading">
+            <div class="output-header">
+              <h2 id="form-heading" style="margin-bottom: 0;">Post Entry Form</h2>
+              <button type="button" id="fill-sample-btn" class="btn btn-secondary btn-sm">Fill Sample for Category</button>
+            </div>
+
+            <form id="admin-post-form" class="form-grid" novalidate>
+              <!-- Step 1: Category Selection -->
+              <div class="control-field form-full">
+                <label class="control-label" for="post-category">Step 1: Select Post Category *</label>
+                <select id="post-category" class="select">
+                  <option value="Job">Job</option>
+                  <option value="Result">Result</option>
+                  <option value="Admit Card">Admit Card</option>
+                  <option value="Answer Key">Answer Key</option>
+                  <option value="Syllabus">Syllabus</option>
+                </select>
+              </div>
+
+              <!-- Common Fields (Always Visible) -->
+              <div class="control-field form-full">
+                <label class="control-label" for="post-title">Post Title *</label>
+                <input id="post-title" class="input" type="text" placeholder="e.g., SSC Combined Graduate Level (CGL) Examination 2027" required />
+              </div>
+
+              <div class="control-field">
+                <label class="control-label" for="post-org">Organization *</label>
+                <input id="post-org" class="input" type="text" placeholder="e.g., UPSC, SSC, RRB, IBPS" required />
+              </div>
+
+              <div class="control-field">
+                <label class="control-label" for="post-state">State (blank = Central Govt)</label>
+                <input id="post-state" class="input" type="text" placeholder="e.g., Uttar Pradesh, Bihar" />
+              </div>
+
+              <div class="control-field">
+                <label class="control-label" for="post-published-date">Published Date *</label>
+                <input id="post-published-date" class="input" type="date" required />
+              </div>
+
+              <div class="control-field">
+                <label class="control-label" for="post-summary">Short Summary</label>
+                <input id="post-summary" class="input" type="text" placeholder="1-sentence overview shown on the detail header" />
+              </div>
+
+              <!-- Step 2A: Dynamic Fields for JOB -->
+              <fieldset id="fields-job" class="dynamic-fieldset">
+                <legend>Job Details — Dates, Fees, Age Limit &amp; Vacancies</legend>
+                <div class="form-grid">
+                  <div class="control-field">
+                    <label class="control-label" for="job-app-begin">Application Begin Date</label>
+                    <input id="job-app-begin" class="input" type="date" />
+                  </div>
+                  <div class="control-field">
+                    <label class="control-label" for="job-last-date">Last Date to Apply</label>
+                    <input id="job-last-date" class="input" type="date" />
+                  </div>
+                  <div class="control-field">
+                    <label class="control-label" for="job-fee-last-date">Fee Payment Last Date</label>
+                    <input id="job-fee-last-date" class="input" type="date" />
+                  </div>
+                  <div class="control-field">
+                    <label class="control-label" for="job-exam-date">Exam Date</label>
+                    <input id="job-exam-date" class="input" type="text" placeholder="e.g., 18 Apr 2027 or March 2027" />
+                  </div>
+                  <div class="control-field">
+                    <label class="control-label" for="job-fee-gen">Application Fee (Gen / OBC)</label>
+                    <input id="job-fee-gen" class="input" type="text" placeholder="e.g., Rs. 100" />
+                  </div>
+                  <div class="control-field">
+                    <label class="control-label" for="job-fee-sc">Application Fee (SC / ST)</label>
+                    <input id="job-fee-sc" class="input" type="text" placeholder="e.g., Rs. 0 (Exempted)" />
+                  </div>
+                  <div class="control-field">
+                    <label class="control-label" for="job-age-ason">Age Limit As On Date</label>
+                    <input id="job-age-ason" class="input" type="date" />
+                  </div>
+                  <div class="control-field">
+                    <label class="control-label" for="job-min-age">Minimum Age</label>
+                    <input id="job-min-age" class="input" type="text" placeholder="e.g., 18 Years" />
+                  </div>
+                  <div class="control-field form-full">
+                    <label class="control-label" for="job-max-age">Maximum Age</label>
+                    <input id="job-max-age" class="input" type="text" placeholder="e.g., 27–32 Years (Post-wise)" />
+                  </div>
+                  <div class="control-field">
+                    <label class="control-label" for="job-notif-url">Notification PDF URL</label>
+                    <input id="job-notif-url" class="input" type="url" placeholder="https://example.gov.in/notification.pdf" />
+                  </div>
+                  <div class="control-field">
+                    <label class="control-label" for="job-apply-url">Apply Online URL</label>
+                    <input id="job-apply-url" class="input" type="url" placeholder="https://example.gov.in/apply" />
+                  </div>
+                  <div class="control-field form-full">
+                    <label class="control-label" for="job-vacancies">Vacancy Details</label>
+                    <textarea id="job-vacancies" class="textarea" placeholder="One post per line: Post Name | Total Posts | Eligibility&#10;Example:&#10;Inspector | 4,620 | Bachelor's Degree"></textarea>
+                    <span class="form-hint">Format: <code>Post Name | Total Posts | Eligibility</code> per line.</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Step 2B: Dynamic Fields for RESULT -->
+              <fieldset id="fields-result" class="dynamic-fieldset" hidden disabled>
+                <legend>Result Details</legend>
+                <div class="form-grid">
+                  <div class="control-field">
+                    <label class="control-label" for="result-date">Result Date</label>
+                    <input id="result-date" class="input" type="date" />
+                  </div>
+                  <div class="control-field">
+                    <label class="control-label" for="result-exam-name">Exam Name</label>
+                    <input id="result-exam-name" class="input" type="text" placeholder="e.g., UPSC Civil Services Examination 2026" />
+                  </div>
+                  <div class="control-field form-full">
+                    <label class="control-label" for="result-pdf-link">Result PDF Link</label>
+                    <input id="result-pdf-link" class="input" type="url" placeholder="https://example.gov.in/results/merit-list.pdf" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Step 2C: Dynamic Fields for ADMIT CARD -->
+              <fieldset id="fields-admit-card" class="dynamic-fieldset" hidden disabled>
+                <legend>Admit Card Details</legend>
+                <div class="form-grid">
+                  <div class="control-field">
+                    <label class="control-label" for="ac-release-date">Admit Card Release Date</label>
+                    <input id="ac-release-date" class="input" type="date" />
+                  </div>
+                  <div class="control-field">
+                    <label class="control-label" for="ac-exam-date">Exam Date</label>
+                    <input id="ac-exam-date" class="input" type="date" />
+                  </div>
+                  <div class="control-field form-full">
+                    <label class="control-label" for="ac-download-link">Download Link</label>
+                    <input id="ac-download-link" class="input" type="url" placeholder="https://example.gov.in/admit-card" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Step 2D: Dynamic Fields for ANSWER KEY -->
+              <fieldset id="fields-answer-key" class="dynamic-fieldset" hidden disabled>
+                <legend>Answer Key Details</legend>
+                <div class="form-grid">
+                  <div class="control-field">
+                    <label class="control-label" for="ak-date">Answer Key Date</label>
+                    <input id="ak-date" class="input" type="date" />
+                  </div>
+                  <div class="control-field">
+                    <label class="control-label" for="ak-objection-link">Objection Link</label>
+                    <input id="ak-objection-link" class="input" type="url" placeholder="https://example.gov.in/objections" />
+                  </div>
+                  <div class="control-field form-full">
+                    <label class="control-label" for="ak-pdf-link">Answer Key PDF Link</label>
+                    <input id="ak-pdf-link" class="input" type="url" placeholder="https://example.gov.in/answer-key.pdf" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Step 2E: Dynamic Fields for SYLLABUS -->
+              <fieldset id="fields-syllabus" class="dynamic-fieldset" hidden disabled>
+                <legend>Syllabus &amp; Exam Pattern Details</legend>
+                <div class="form-grid">
+                  <div class="control-field form-full">
+                    <label class="control-label" for="syl-link">Syllabus PDF Link</label>
+                    <input id="syl-link" class="input" type="url" placeholder="https://example.gov.in/syllabus.pdf" />
+                  </div>
+                  <div class="control-field form-full">
+                    <label class="control-label" for="syl-pattern">Exam Pattern Details</label>
+                    <textarea id="syl-pattern" class="textarea" placeholder="Describe papers, total marks, duration, negative marking, and subjects..."></textarea>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Form Actions -->
+              <div class="form-full form-actions">
+                <button type="submit" id="generate-btn" class="btn btn-primary">Generate Post</button>
+                <button type="button" id="save-draft-btn" class="btn btn-outline">Save Draft</button>
+                <button type="button" id="clear-form-btn" class="btn btn-secondary">Clear Form</button>
+              </div>
+            </form>
+
+            <div id="admin-status" class="status-banner" role="status" aria-live="polite" hidden></div>
+          </section>
+
+          <!-- Right Column: Step 3 JSON Output + Saved Drafts -->
+          <div>
+            <section class="card" aria-labelledby="output-heading">
+              <div class="output-header">
+                <h2 id="output-heading" style="margin-bottom: 0;">Step 3: Generated JSON for <code>data.js</code></h2>
+                <button type="button" id="copy-json-btn" class="btn btn-primary btn-sm">Copy to Clipboard</button>
+              </div>
+              <p class="form-hint" style="margin-bottom: 10px;">
+                Paste the generated object inside <code>window.POSTS_DATA = [ ... ]</code> in <code>js/data.js</code>.
+              </p>
+              <label class="skip-link" for="json-output">Generated JSON code</label>
+              <textarea
+                id="json-output"
+                class="textarea textarea-code"
+                readonly
+                placeholder='Select a category, fill fields, and click "Generate Post"...'
+              ></textarea>
+              <div id="copy-status" class="status-banner" role="status" aria-live="polite" hidden></div>
+            </section>
+
+            <section class="card" aria-labelledby="drafts-heading">
+              <div class="output-header">
+                <h2 id="drafts-heading" style="margin-bottom: 0;">Saved Drafts (Local Storage)</h2>
+                <button type="button" id="clear-drafts-btn" class="btn btn-secondary btn-sm">Clear All</button>
+              </div>
+              <ul id="drafts-list" class="drafts-list"></ul>
+            </section>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <span>&copy; 2026 SarkariUpdate. Admin JSON Generator runs 100% locally in your browser.</span>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="index.html">Portal Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+        </footer>
+      </div>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

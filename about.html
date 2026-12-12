@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us — SarkariUpdate</title>
+    <meta name="description" content="Learn how SarkariUpdate organizes official Indian government recruitment notices and links directly to .gov.in portals." />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-left">
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle category sidebar" aria-controls="sidebar" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a class="brand-wordmark" href="index.html">Sarkari<span>Update</span></a>
+      </div>
+      <div class="header-actions">
+        <a class="header-link is-active" href="about.html" aria-current="page">About</a>
+        <a class="header-link" href="contact.html">Contact</a>
+        <a class="btn btn-primary btn-sm" href="admin.html">Admin Dashboard</a>
+      </div>
+    </header>
+    <nav class="category-navbar" aria-label="Exam categories">
+      <a class="nav-cat-link" href="index.html?category=Jobs">Jobs</a>
+      <a class="nav-cat-link" href="index.html?category=Results">Results</a>
+      <a class="nav-cat-link" href="index.html?category=Admit+Card">Admit Card</a>
+      <a class="nav-cat-link" href="index.html?category=Answer+Key">Answer Key</a>
+      <a class="nav-cat-link" href="index.html?category=Syllabus">Syllabus</a>
+    </nav>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+    <aside id="sidebar" class="sidebar" aria-label="Portal navigation">
+      <div class="sidebar-mobile-top">
+        <span class="brand-wordmark">Sarkari<span>Update</span></span>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="document.body.classList.remove('sidebar-open')">Close</button>
+      </div>
+      <div class="sidebar-header"><h2 class="sidebar-title">Portal Info</h2></div>
+      <ul class="sidebar-list">
+        <li><a class="sidebar-nav-link" href="index.html">Homepage Grid</a></li>
+        <li><a class="sidebar-nav-link" href="admin.html">Admin Dashboard</a></li>
+        <li><a class="sidebar-nav-link is-active" href="about.html" aria-current="page">About Us</a></li>
+        <li><a class="sidebar-nav-link" href="contact.html">Contact Desk</a></li>
+        <li><a class="sidebar-nav-link" href="privacy.html">Privacy Policy</a></li>
+        <li><a class="sidebar-nav-link" href="disclaimer.html">Disclaimer</a></li>
+      </ul>
+    </aside>
+    <main id="main-content" class="main-content">
+      <div class="content-container">
+        <div class="hero-banner">
+          <h1>About SarkariUpdate</h1>
+          <p style="margin-bottom: 0;">A fast, readable reference portal organizing Indian government recruitment, exam results, admit cards, and official syllabus notices.</p>
+        </div>
+        <article class="card">
+          <h2>Our Purpose</h2>
+          <p>Public exam information in India is spread across dozens of central commissions, state PSC portals, railway boards, and university websites. SarkariUpdate brings these updates into one clean, mobile-friendly interface so aspirants can scan deadlines, fees, age limits, and eligibility without visual clutter.</p>
+          <h3>Source &amp; Link Integrity</h3>
+          <p>We do not host application forms or re-upload official PDFs onto third-party servers. Every listing links directly to the issuing body's official domain (<code>.gov.in</code> or <code>.nic.in</code>).</p>
+        </article>
+        <footer class="site-footer">
+          <span>&copy; 2026 SarkariUpdate.</span>
+          <nav class="footer-links" aria-label="Footer links"><a href="index.html">Home</a><a href="admin.html">Admin Dashboard</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Disclaimer</a></nav>
+        </footer>
+      </div>
+    </main>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

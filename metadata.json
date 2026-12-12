@@ -1,0 +1,6 @@
+{
+  "name": "SarkariUpdate — Government Job, Result & Exam Portal",
+  "description": "All Indian government job updates, exam results, admit cards, answer keys, syllabus notices, and admissions in one clean, fast portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
